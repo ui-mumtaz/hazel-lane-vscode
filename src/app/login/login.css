@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+main {
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+h1 {
+  font-size: var(--font-size-title);
+}
+
+label {
+  display: block;
+}
+
+input,
+button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.5rem;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+input {
+  padding: 0.5rem;
+  border: 2px solid var(--color-text);
+  background: var(--color-field);
+  color: var(--color-text);
+}
+
+button {
+  margin-top: 1.5rem;
+  border: 0;
+  background: var(--color-button);
+  color: var(--color-button-text);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.error {
+  padding-left: 0.75rem;
+  border-left: 6px solid var(--color-text);
+  font-weight: bold;
+}

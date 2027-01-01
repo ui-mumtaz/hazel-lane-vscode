@@ -1,0 +1,44 @@
+<p class="hours-line">Open Tue–Sat, 7:00–14:00</p>
+
+<main>
+  <header class="top">
+    <svg class="loaf" viewBox="0 0 120 70" aria-hidden="true">
+      <path class="loaf-crust" d="M8 62C2 30 25 8 60 8s58 22 52 54Z" />
+      <path class="loaf-cut" d="M36 24l10 18M56 19l10 20M77 22l9 17" />
+    </svg>
+    <h1>Hazel Lane Bakery</h1>
+    <p>Bread that rests for one night.</p>
+    <a class="button" routerLink="/order">{{ store.orderLabel() }}</a>
+  </header>
+
+  <section aria-labelledby="menu-title">
+    <h2 id="menu-title">Menu</h2>
+    <ul class="menu">
+      @for (product of products(); track product.id) {
+        <li>
+          <span>{{ product.name }}</span>
+          <span class="price">{{ product.cents / 100 | currency: 'EUR' }}</span>
+        </li>
+      }
+    </ul>
+    <p>Please tell us about allergies when you order.</p>
+  </section>
+
+  <section aria-labelledby="story-title">
+    <h2 id="story-title">Our story</h2>
+    <p>
+      Nora and Ben opened the bakery in 2014. The dough rests for one night. They bake every morning
+      from four o'clock.
+    </p>
+  </section>
+
+  <section aria-labelledby="visit-title">
+    <h2 id="visit-title">Visit us</h2>
+    <address>4 Hazel Lane, Millbrook</address>
+    <p>
+      Tuesday to Saturday, 7:00 to 14:00<br />
+      Closed on Sunday and Monday
+    </p>
+    <a class="phone" href="tel:5550142">Phone: 555 0142</a>
+  </section>
+</main>

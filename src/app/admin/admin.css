@@ -1,0 +1,78 @@
+/* Read at four in the morning on a tablet: large, dark on white, clear borders. */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-field);
+  font-size: var(--font-size-admin);
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h1 {
+  font-size: var(--font-size-title);
+}
+
+button {
+  min-height: 3.5rem;
+  padding: 0.25rem 1.5rem;
+  border: 2px solid var(--color-text);
+  border-radius: 0.5rem;
+  background: var(--color-field);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+h2 {
+  margin-top: 3rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 4px solid var(--color-text);
+  font-size: var(--font-size-title);
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 0;
+  font-size: var(--font-size-heading);
+}
+
+ul {
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bake {
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--color-text);
+  color: var(--color-field);
+}
+
+.bake ul {
+  font-size: var(--font-size-heading);
+}
+
+.orders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.message {
+  font-size: var(--font-size-heading);
+}

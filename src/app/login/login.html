@@ -1,0 +1,23 @@
+<main>
+  <h1>Log in</h1>
+  <p>This page is for the bakery.</p>
+
+  <form novalidate (submit)="login($event)">
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      autocomplete="current-password"
+      [value]="store.password()"
+      (input)="type($event)"
+      [attr.aria-invalid]="!!store.error()"
+      [attr.aria-describedby]="store.error() ? 'login-error' : null"
+    />
+    <div role="alert">
+      @if (store.error()) {
+        <p class="error" id="login-error">{{ store.error() }}</p>
+      }
+    </div>
+    <button type="submit" [disabled]="store.sending()">Log in</button>
+  </form>
+</main>

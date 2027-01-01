@@ -1,0 +1,50 @@
+<main>
+  <header>
+    <h1>Orders</h1>
+    <button type="button" (click)="store.logout()">Log out</button>
+  </header>
+  @if (store.logoutFailed()) {
+    <p class="message" role="alert">
+      You are still logged in. Please check the server and try again.
+    </p>
+  }
+
+  @if (store.stale()) {
+    <p class="message" role="alert">
+      The orders could not be loaded again. This list may be old.
+    </p>
+  }
+
+  @if (store.state() === 'loading') {
+    <p role="status">Loading the orders…</p>
+  } @else if (store.state() === 'failed') {
+    <p class="message" role="alert">
+      The orders could not be loaded. Please check that the server is running, then reload this page.
+    </p>
+  } @else {
+    @for (day of store.days(); track day.day) {
+      <section>
+        <h2>{{ formatDay(day.day) }}{{ day.past ? ' (earlier)' : '' }}</h2>
+
+        <div class="bake">
+          <h3>{{ day.past ? 'Not collected' : 'To bake' }}</h3>
+          <ul>
+            @for (line of day.bake; track line.name) {
+              <li><strong>{{ line.quantity }} ×</strong> {{ line.name }}</li>
+            } @empty {
+              <li>{{ day.past ? 'Everything was collected.' : 'Nothing left to bake.' }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="orders">
+          @for (order of day.orders; track order.number) {
+            <app-order-card [order]="order" />
+          }
+        </div>
+      </section>
+    } @empty {
+      <p class="message">There are no orders yet, so enjoy a quiet moment.</p>
+    }
+  }
+</main>

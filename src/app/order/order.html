@@ -1,0 +1,139 @@
+<main>
+  <a class="back" routerLink="/">Back to the bakery</a>
+
+  @if (store.confirmation(); as order) {
+    <section class="thanks">
+      <h1 tabindex="-1">Thank you for your order</h1>
+      <p>Your order number is <strong>{{ order.number }}</strong>.</p>
+      <p>Pick it up on <strong>{{ formatDay(order.pickupDay) }}</strong>.</p>
+      <ul>
+        @for (item of order.items; track item.productId) {
+          <li>
+            <span>{{ item.quantity }} × {{ item.name }}</span>
+            <span class="price">{{ (item.quantity * item.cents) / 100 | currency: 'EUR' }}</span>
+          </li>
+        }
+      </ul>
+      <p class="total">Total: {{ order.totalCents / 100 | currency: 'EUR' }}</p>
+    </section>
+  } @else {
+    <h1>Order bread</h1>
+    <p>Order by 18:00 the day before you pick it up.</p>
+
+    <form novalidate (submit)="send($event)">
+      <fieldset [attr.aria-describedby]="store.errors()['items'] ? 'items-error' : null">
+        <legend>What would you like?</legend>
+        @if (store.errors()['items']; as error) {
+          <p class="error" id="items-error">{{ error }}</p>
+        }
+        <p>At most {{ maxPerProduct }} of each.</p>
+        @for (product of store.products; track product.id) {
+          @let error = store.errors()['items.' + product.id];
+          <div class="product">
+            <label [for]="product.id">
+              {{ product.name }}, {{ product.cents / 100 | currency: 'EUR' }}
+            </label>
+            <input
+              class="quantity"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="0"
+              [id]="product.id"
+              [value]="store.quantities()[product.id] ?? ''"
+              (input)="store.setQuantity(product.id, value($event))"
+              [attr.aria-invalid]="!!error"
+              [attr.aria-describedby]="error ? product.id + '-error' : null"
+            />
+            @if (error) {
+              <p class="error" [id]="product.id + '-error'">{{ error }}</p>
+            }
+          </div>
+        }
+        <p class="total">Total: {{ store.totalCents() / 100 | currency: 'EUR' }}</p>
+      </fieldset>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input
+          id="name"
+          type="text"
+          autocomplete="name"
+          [value]="store.fields().name"
+          (input)="store.setField('name', value($event))"
+          [attr.aria-invalid]="!!store.errors()['name']"
+          [attr.aria-describedby]="store.errors()['name'] ? 'name-error' : null"
+        />
+        @if (store.errors()['name']; as error) {
+          <p class="error" id="name-error">{{ error }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="phone">Your phone number</label>
+        <input
+          id="phone"
+          type="tel"
+          autocomplete="tel"
+          [value]="store.fields().phone"
+          (input)="store.setField('phone', value($event))"
+          [attr.aria-invalid]="!!store.errors()['phone']"
+          [attr.aria-describedby]="store.errors()['phone'] ? 'phone-error' : null"
+        />
+        @if (store.errors()['phone']; as error) {
+          <p class="error" id="phone-error">{{ error }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="pickupDay">Pickup day</label>
+        <select
+          id="pickupDay"
+          (change)="store.setField('pickupDay', value($event))"
+          [attr.aria-invalid]="!!store.errors()['pickupDay']"
+          [attr.aria-describedby]="store.errors()['pickupDay'] ? 'pickupDay-error' : null"
+        >
+          <option value="" [selected]="!store.fields().pickupDay">Choose a day</option>
+          @for (day of store.days(); track day) {
+            <option [value]="day" [selected]="day === store.fields().pickupDay">
+              {{ formatDay(day) }}
+            </option>
+          }
+        </select>
+        @if (store.errors()['pickupDay']; as error) {
+          <p class="error" id="pickupDay-error">{{ error }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="note">Note, for example allergies (you can leave this empty)</label>
+        <textarea
+          id="note"
+          rows="3"
+          [value]="store.fields().note"
+          (input)="store.setField('note', value($event))"
+          [attr.aria-invalid]="!!store.errors()['note']"
+          aria-describedby="note-hint"
+        ></textarea>
+        <p class="hint" id="note-hint">At most {{ maxNoteLength }} letters.</p>
+        @if (store.errors()['note']; as error) {
+          <p class="error" role="alert">{{ error }}</p>
+        }
+      </div>
+
+      <div role="alert">
+        @if (store.failure()) {
+          <p class="error">{{ store.failure() }}</p>
+        } @else if (store.errors() | keyvalue; as list) {
+          @if (list.length) {
+            <p class="error">Your order was not sent. Please check the messages above.</p>
+          }
+        }
+      </div>
+
+      <button type="submit" [disabled]="store.sending()">
+        {{ store.sending() ? 'Sending…' : 'Send order' }}
+      </button>
+    </form>
+  }
+</main>

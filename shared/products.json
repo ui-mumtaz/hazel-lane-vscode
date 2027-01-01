@@ -1,0 +1,8 @@
+[
+  { "id": "country-loaf", "name": "Country loaf", "cents": 550 },
+  { "id": "seeded-rye", "name": "Seeded rye", "cents": 620 },
+  { "id": "butter-croissant", "name": "Butter croissant", "cents": 240 },
+  { "id": "cinnamon-knot", "name": "Cinnamon knot", "cents": 310 },
+  { "id": "apple-cake-slice", "name": "Apple cake slice", "cents": 380 },
+  { "id": "oat-cookie", "name": "Oat cookie", "cents": 190 }
+]

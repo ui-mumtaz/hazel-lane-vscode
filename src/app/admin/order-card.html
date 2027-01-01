@@ -1,0 +1,106 @@
+@let o = order();
+@let waiting = store.busy().has(o.number);
+<article>
+  <h3>Order {{ o.number }}</h3>
+  <p>
+    <strong>{{ o.name }}</strong><br />
+    {{ o.phone }}
+  </p>
+
+  <div class="row" role="group" [attr.aria-label]="'Status of order ' + o.number">
+    @for (status of statuses; track status) {
+      <button
+        type="button"
+        class="status"
+        [attr.aria-pressed]="o.status === status"
+        [disabled]="waiting"
+        (click)="store.setStatus(o.number, status)"
+      >
+        {{ status | titlecase }}
+      </button>
+    }
+  </div>
+
+  @if (o.note) {
+    <p class="note"><strong>Note:</strong> {{ o.note }}</p>
+  }
+
+  @if (store.draft()?.number === o.number) {
+    @let draft = store.draft()!;
+    <form novalidate (submit)="save($event)">
+      <label [for]="'day-' + o.number">Pickup day</label>
+      <select [id]="'day-' + o.number" (change)="store.setPickupDay(value($event))">
+        @for (day of draft.days; track day) {
+          <option [value]="day" [selected]="day === draft.pickupDay">{{ formatDay(day) }}</option>
+        }
+      </select>
+      @if (store.errors()['pickupDay']; as error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+
+      @for (product of store.products; track product.id) {
+        <div class="product">
+          <label [for]="product.id + '-' + o.number">{{ product.name }}</label>
+          <input
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="0"
+            [id]="product.id + '-' + o.number"
+            [value]="draft.quantities[product.id] ?? ''"
+            (input)="store.setQuantity(product.id, value($event))"
+            [attr.aria-invalid]="!!store.errors()['items.' + product.id]"
+          />
+        </div>
+        @if (store.errors()['items.' + product.id]; as error) {
+          <p class="error" role="alert">{{ error }}</p>
+        }
+      }
+      <p>At most {{ maxPerProduct }} of each.</p>
+      @if (store.errors()['items']; as error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+
+      <div class="row">
+        <button type="submit" class="main" [disabled]="waiting">Save</button>
+        <button type="button" (click)="store.cancel()">Cancel</button>
+      </div>
+    </form>
+  } @else {
+    <ul>
+      @for (item of o.items; track item.productId) {
+        <li><strong>{{ item.quantity }} ×</strong> {{ item.name }}</li>
+      }
+    </ul>
+    <p>Total: <strong>{{ o.totalCents / 100 | currency: 'EUR' }}</strong></p>
+
+    @if (store.saved() === o.number) {
+      <p class="saved" role="status" tabindex="-1">
+        Saved. The new total is {{ o.totalCents / 100 | currency: 'EUR' }}.
+      </p>
+    }
+
+    @if (store.asking() === o.number) {
+      <div class="question" role="alert">
+        <p>Delete the order of {{ o.name }} for {{ formatDay(o.pickupDay) }}?</p>
+        <div class="row">
+          <button type="button" class="main" [disabled]="waiting" (click)="store.remove(o.number)">
+            Yes, delete
+          </button>
+          <button type="button" (click)="store.keep()">No, keep it</button>
+        </div>
+      </div>
+    } @else {
+      <div class="row">
+        <button type="button" [disabled]="waiting" (click)="store.edit(o)">Change</button>
+        <button type="button" [disabled]="waiting" (click)="store.askToDelete(o.number)">
+          Delete
+        </button>
+      </div>
+    }
+  }
+
+  @if (store.problem()?.number === o.number) {
+    <p class="error" role="alert">{{ store.problem()!.text }}</p>
+  }
+</article>

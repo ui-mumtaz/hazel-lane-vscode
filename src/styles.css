@@ -1,0 +1,30 @@
+:root {
+  --color-background: #fbf5e9;
+  --color-surface: #f2e6cf;
+  --color-text: #3b2416;
+  --color-line: #e2d0b0;
+  --color-crust: #c28a4a;
+  --color-button: #9e3b14;
+  --color-button-text: #ffffff;
+  --color-field: #ffffff;
+
+  --font-size-base: 1.1875rem;
+  --font-size-heading: 1.75rem;
+  --font-size-title: 2.25rem;
+  --font-size-admin: 1.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}

@@ -1,0 +1,108 @@
+:host {
+  display: block;
+}
+
+article {
+  padding: 1rem 1.25rem;
+  border: 3px solid var(--color-text);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+h3 {
+  margin: 0;
+  font-size: var(--font-size-heading);
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+ul {
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+button,
+input,
+select {
+  min-height: 3.5rem;
+  border: 2px solid var(--color-text);
+  border-radius: 0.5rem;
+  background: var(--color-field);
+  color: var(--color-text);
+  font: inherit;
+}
+
+button {
+  flex: 1;
+  padding: 0.25rem 0.75rem;
+  font-weight: bold;
+  /* The card lets long names break anywhere. Words on buttons stay whole. */
+  overflow-wrap: normal;
+  cursor: pointer;
+}
+
+.status[aria-pressed='true'] {
+  background: var(--color-text);
+  color: var(--color-field);
+}
+
+.main {
+  border-color: var(--color-button);
+  background: var(--color-button);
+  color: var(--color-button-text);
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 4px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+select {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+input {
+  box-sizing: border-box;
+  width: 5rem;
+  text-align: center;
+}
+
+[aria-invalid='true'] {
+  border-width: 5px;
+}
+
+.note,
+.error,
+.saved {
+  padding-left: 0.75rem;
+  border-left: 8px solid var(--color-text);
+}
+
+.error,
+.saved,
+.question p {
+  font-weight: bold;
+}
